@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="120dp"
+    android:viewportWidth="200"
+    android:viewportHeight="120">
+    <!-- Background Mat (Light Cyan-Blue) -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M0,0h200v120h-200z" />
+    <!-- Grid Lines -->
+    <path
+        android:strokeColor="#BAE6FD"
+        android:strokeWidth="1"
+        android:pathData="M0,20h200 M0,40h200 M0,60h200 M0,80h200 M0,100h200 M20,0v120 M40,0v120 M60,0v120 M80,0v120 M100,0v120 M120,0v120 M140,0v120 M160,0v120 M180,0v120" />
+    <!-- White Paper Schematic Sheet -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M25,20 L85,15 L95,100 L35,105 Z" />
+    <!-- Multimeter / Hardware device -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M140,35h40v60h-40z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M145,40h30v20h-30z" />
+    <!-- ESP32 Breadboard Module -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M95,45h35v45h-35z" />
+</vector>

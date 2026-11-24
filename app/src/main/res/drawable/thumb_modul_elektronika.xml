@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- Lab Background -->
+    <path
+        android:fillColor="#F1F5F9"
+        android:pathData="M0,0h80v80h-80z" />
+    <!-- Oscilloscope box -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M8,12h32v24h-32z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M11,15h20v14h-20z" />
+    <!-- Trainer Board Base (Blue) -->
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M6,40h68v32h-68z" />
+    <!-- White Breadboard strips -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,45h56v10h-56z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,58h56v10h-56z" />
+    <!-- Components -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M25,48h14v5h-14z" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M48,47h4v6h-4z" />
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M55,47h4v6h-4z" />
+</vector>

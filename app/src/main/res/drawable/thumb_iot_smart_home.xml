@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- Warm Table Surface -->
+    <path
+        android:fillColor="#D7C4B7"
+        android:pathData="M0,0h80v80h-80z" />
+    <!-- White Breadboard -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,22h56v38h-56z" />
+    <!-- ESP32 Module (Black) -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M16,30h22v22h-22z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M20,34h14v10h-14z" />
+    <!-- Relays / Sensors -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M44,32h18v16h-18z" />
+    <!-- Colored jumper wires curves -->
+    <path
+        android:strokeColor="#EF4444"
+        android:strokeWidth="2"
+        android:pathData="M24,25 Q32,12 48,26" />
+    <path
+        android:strokeColor="#3B82F6"
+        android:strokeWidth="2"
+        android:pathData="M30,28 Q42,15 54,30" />
+    <path
+        android:strokeColor="#F59E0B"
+        android:strokeWidth="2"
+        android:pathData="M20,54 Q36,68 50,52" />
+</vector>

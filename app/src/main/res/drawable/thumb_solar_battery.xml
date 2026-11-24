@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- Blueprint Blue Background -->
+    <path
+        android:fillColor="#1E3A8A"
+        android:pathData="M0,0h80v80h-80z" />
+    <!-- White schematic lines -->
+    <path
+        android:strokeColor="#60A5FA"
+        android:strokeWidth="1"
+        android:pathData="M10,10h60v60h-60z M10,30h60 M10,50h60 M30,10v60 M50,10v60" />
+    <!-- Solar Charge / Inverter Controller -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M24,18h32v44h-32z" />
+    <path
+        android:fillColor="#059669"
+        android:pathData="M28,24h24v12h-24z" />
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M28,42h24v14h-24z" />
+    <!-- Terminal posts -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M32,58h4v6h-4z" />
+    <path
+        android:fillColor="#111827"
+        android:pathData="M44,58h4v6h-4z" />
+</vector>

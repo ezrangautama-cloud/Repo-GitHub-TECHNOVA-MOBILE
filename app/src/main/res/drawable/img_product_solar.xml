@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="120dp"
+    android:viewportWidth="200"
+    android:viewportHeight="120">
+    <!-- Lab / Desk Background -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M0,0h200v120h-200z" />
+    <!-- Oscilloscope / Power Supply Equipment -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M120,25h65v70h-65z" />
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M125,32h40v30h-40z" />
+    <!-- Workbench surface -->
+    <path
+        android:fillColor="#475569"
+        android:pathData="M0,85h200v35h-200z" />
+    <!-- Laptop screen -->
+    <path
+        android:fillColor="#64748B"
+        android:pathData="M20,35h60v45h-60z" />
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M25,40h50v35h-50z" />
+</vector>

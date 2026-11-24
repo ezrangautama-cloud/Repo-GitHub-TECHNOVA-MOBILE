@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="36dp"
+    android:viewportWidth="120"
+    android:viewportHeight="36">
+    <!-- Stylized Hex / Circuit Icon -->
+    <path
+        android:fillColor="@color/technova_cyan"
+        android:pathData="M9,6 L21,6 L27,16 L21,26 L9,26 L3,16 Z" />
+    <path
+        android:fillColor="@color/technova_navy"
+        android:pathData="M11,9 L19,9 L23,16 L19,23 L11,23 L7,16 Z" />
+    <path
+        android:fillColor="@color/technova_cyan"
+        android:pathData="M13,11 L17,11 L17,21 L13,21 Z" />
+    <!-- TECHNOVA Brand Text representation -->
+    <path
+        android:fillColor="@color/technova_cyan"
+        android:pathData="M35,11h14v3h-5.5v12h-3v-12h-5.5z M52,11h10v3h-7v3.5h6v3h-6v4.5h7.5v3h-10.5z M66,11h3.5l4,7.5 4,-7.5h3.5v17h-3v-11.5l-4.5,8h-0.5l-4.5,-8v11.5h-3z M85,11h3.5l6,11.5v-11.5h3v17h-3l-6.5,-12v12h-3z M100,11h12c2.5,0 4.5,2 4.5,4.5v8c0,2.5 -2,4.5 -4.5,4.5h-12z M103.5,14v11h8c1,0 1.5,-0.5 1.5,-1.5v-8c0,-1 -0.5,-1.5 -1.5,-1.5z" />
+</vector>

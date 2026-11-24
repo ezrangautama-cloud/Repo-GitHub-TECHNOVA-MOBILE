@@ -1,0 +1,73 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="340dp"
+    android:height="190dp"
+    android:viewportWidth="340"
+    android:viewportHeight="190">
+    <!-- Clean White Lab Desk Surface -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M0,0h340v190h-340z" />
+    <!-- Ambient desk shadow gradient -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M0,130h340v60h-340z" />
+    <path
+        android:fillColor="#334155"
+        android:pathData="M0,165h340v25h-340z" />
+    
+    <!-- TECHNOVA Brand Engraving top left -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M35,22h45v8h-45z" />
+    <path
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="1"
+        android:pathData="M35,34h120" />
+
+    <!-- Schematic Plate (Left) -->
+    <path
+        android:fillColor="#F1F5F9"
+        android:pathData="M25,48h95v85h-95z" />
+    <path
+        android:strokeColor="#0284C7"
+        android:strokeWidth="1.5"
+        android:pathData="M35,60h75v60h-75z M50,90h45 M72,70v40" />
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M68,85l8,-6v12z" />
+
+    <!-- Electronics Board (Right) -->
+    <path
+        android:fillColor="#1E3A8A"
+        android:pathData="M135,46h175v90h-175z" />
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M142,53h161v76h-161z" />
+    <!-- ICs & Components -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M175,70h45v14h-45z" />
+    <!-- Bright LEDs -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M165,58a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M230,58a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+    <path
+        android:fillColor="#F87171"
+        android:pathData="M245,58a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+    
+    <!-- Translucent Overlay Pill on Bottom Left: HARDWARE LAB SYLLABUS #01 -->
+    <path
+        android:fillColor="#D90B1F3A"
+        android:pathData="M25,148h185a12,12 0 0,1 12,12a12,12 0 0,1 -12,12h-185a12,12 0 0,1 -12,-12a12,12 0 0,1 12,-12z" />
+    <!-- Chip Icon inside Pill -->
+    <path
+        android:fillColor="@color/technova_cyan"
+        android:pathData="M26,155h10v10h-10z M28,157h6v6h-6z" />
+    <!-- Text Representation for HARDWARE LAB SYLLABUS #01 -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M44,157h130v6h-130z" />
+</vector>

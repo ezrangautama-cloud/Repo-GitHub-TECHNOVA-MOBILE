@@ -1,3 +1,94 @@
 <resources>
     <string name="app_name">Technova Mobile</string>
+    <string name="brand_name">TECHNOVA</string>
+    <string name="brand_sub">ENGINEERING &amp; IOT</string>
+    <string name="screen_home">Home</string>
+
+    <!-- Hero Section -->
+    <string name="hero_chip_text">Next-Gen Engineering</string>
+    <string name="hero_title">TECHNOVA</string>
+    <string name="hero_subtitle">Engineering, IoT &amp; Digital Learning Solutions</string>
+    <string name="hero_desc">Empowering engineering education, innovation, and smart technology through practical solutions.</string>
+    <string name="btn_explore_products">Explore Products</string>
+    <string name="btn_consultation">Consultation</string>
+
+    <!-- Philosophy -->
+    <string name="category_our_philosophy">OUR PHILOSOPHY</string>
+    <string name="title_philosophy">How We Empower Your Future</string>
+    <string name="step_01">STEP 01</string>
+    <string name="learn_title">LEARN</string>
+    <string name="learn_desc">Practical learning in electronics, IoT, instrumentation, and renewable energy.</string>
+    <string name="step_02">STEP 02</string>
+    <string name="build_title">BUILD</string>
+    <string name="build_desc">IoT prototyping, firmware development, and modern lab instrumentation.</string>
+
+    <!-- Expertise -->
+    <string name="category_expertise">EXPERTISE</string>
+    <string name="title_services">Our Services</string>
+    <string name="service_iot_title">IoT &amp; Electronics</string>
+    <string name="service_iot_desc">Embedded hardware, ESP32 boards &amp; sensors.</string>
+    <string name="service_inst_title">Instrumentation</string>
+    <string name="service_inst_desc">Measurement calibration &amp; industrial telemetry.</string>
+    <string name="service_renew_title">Renewable Energy</string>
+    <string name="service_renew_desc">Solar PV arrays &amp; energy logger deployment.</string>
+    <string name="service_lab_title">Laboratory Solutions</string>
+    <string name="service_lab_desc">Custom test benches &amp; university lab trainers.</string>
+    <string name="action_consult">Consult →</string>
+
+    <!-- Catalog -->
+    <string name="category_catalog">CATALOG</string>
+    <string name="title_featured_products">Featured Products</string>
+    <string name="action_see_all">See all ></string>
+    <string name="badge_jobsheets">Jobsheets</string>
+    <string name="badge_hardware">Hardware</string>
+    <string name="product_1_title">Jobsheet ESP32 IoT...</string>
+    <string name="product_1_desc">Complete curriculum and schematics for real-time cloud data logging.</string>
+    <string name="product_1_price">Rp 79.000</string>
+    <string name="btn_order">Order</string>
+    <string name="product_2_title">Smart Solar PV Trainer</string>
+    <string name="product_2_desc">Includes current sensors, voltage divider, and WiFi reporting.</string>
+    <string name="product_2_price">Rp 450.000</string>
+
+    <!-- Academy -->
+    <string name="category_academy">ACADEMY</string>
+    <string name="title_featured_courses">Featured Courses</string>
+    <string name="action_explore">Explore ></string>
+    <string name="badge_beginner">Beginner</string>
+    <string name="badge_intermediate">Intermediate</string>
+    <string name="label_video_files">Video + Project Files</string>
+    <string name="course_1_title">IoT Architecture &amp; MQTT Protocol with ESP32</string>
+    <string name="course_1_desc">Master dual-core firmware coding, broker connections, and live cloud dashboards from scratch.</string>
+    <string name="label_price">Price</string>
+    <string name="course_1_price">Rp 149.000</string>
+    <string name="btn_enroll">Enroll Now →</string>
+    <string name="course_2_title">Off-Grid Solar PV Design &amp; Energy Audit</string>
+    <string name="course_2_desc">Sizing battery banks, inverter loads, charge controllers, and analyzing telemetry datasets.</string>
+    <string name="course_2_price">Rp 220.000</string>
+
+    <!-- Quick Tools -->
+    <string name="category_quick_tools">ENGINEERING UTILITIES</string>
+    <string name="title_quick_tools">Quick Tools</string>
+    <string name="tool_1_title">Electrical (P = V × I)</string>
+    <string name="tool_1_desc">Ohm\'s law, power factor, DC/AC wattage</string>
+    <string name="tool_2_title">Solar PV System</string>
+    <string name="tool_2_desc">Array capacity, daily yield, battery sizing</string>
+    <string name="tool_3_title">LED Resistor Calc</string>
+    <string name="tool_3_desc">Forward voltage, color bands, current limits</string>
+
+    <!-- Simulation Preview -->
+    <string name="simulation_title">UI SIMULATION PREVIEW</string>
+    <string name="prototype_mode">Prototype Mode</string>
+    <string name="simulation_desc">Switch catalog view to test state transitions:</string>
+    <string name="tab_active_view">Active View</string>
+    <string name="tab_skeleton">Skeleton</string>
+    <string name="tab_empty_state">Empty State</string>
+
+    <!-- Floating WA -->
+    <string name="btn_consult_wa">Consult via WA</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_home">Home</string>
+    <string name="nav_products">Products</string>
+    <string name="nav_consultation">Consultation</string>
+    <string name="nav_tools">Tools</string>
 </resources>

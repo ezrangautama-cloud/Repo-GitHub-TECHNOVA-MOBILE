@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="36"
+    android:viewportHeight="36">
+    <!-- Rounded Background Square -->
+    <path
+        android:fillColor="@color/technova_navy"
+        android:pathData="M8,0 L28,0 A8,8 0 0 1 36,8 L36,28 A8,8 0 0 1 28,36 L8,36 A8,8 0 0 1 0,28 L0,8 A8,8 0 0 1 8,0 Z" />
+    <!-- Cyan Stylized T / Circuit -->
+    <path
+        android:fillColor="@color/technova_cyan"
+        android:pathData="M9,9 L27,9 L27,13 L20,13 L20,27 L16,27 L16,13 L9,13 Z" />
+    <!-- Tech circuit dots -->
+    <path
+        android:fillColor="@color/technova_cyan"
+        android:pathData="M11,18 L15,18 L15,20 L11,20 Z" />
+    <path
+        android:fillColor="@color/technova_cyan"
+        android:pathData="M21,21 L25,21 L25,23 L21,23 Z" />
+</vector>

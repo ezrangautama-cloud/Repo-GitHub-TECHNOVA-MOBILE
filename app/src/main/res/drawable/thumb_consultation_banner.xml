@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="90dp"
+    android:viewportWidth="320"
+    android:viewportHeight="90">
+    <!-- Dark Lab Background -->
+    <path
+        android:fillColor="#0F1E36"
+        android:pathData="M0,0h320v90h-320z" />
+    <!-- Technical Bench Grid lines in background -->
+    <path
+        android:strokeColor="#1E3252"
+        android:strokeWidth="1"
+        android:pathData="M0,15h320 M0,30h320 M0,45h320 M0,60h320 M0,75h320 M30,0v90 M60,0v90 M90,0v90 M120,0v90 M150,0v90 M180,0v90 M210,0v90 M240,0v90 M270,0v90 M300,0v90" />
+    <!-- Workbench silhouette equipment on right -->
+    <path
+        android:fillColor="#1A2D4A"
+        android:pathData="M220,25h75v50h-75z M230,35h45v25h-45z" />
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M235,40h35v15h-35z" />
+</vector>

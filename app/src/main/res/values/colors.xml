@@ -1,5 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand Primary & Accent -->
+    <color name="technova_navy">#0B1F3A</color>
+    <color name="technova_navy_dark">#061324</color>
+    <color name="technova_navy_light">#162E52</color>
+    <color name="technova_cyan">#00E5FF</color>
+    <color name="technova_cyan_accent">#3FE1FD</color>
+    <color name="technova_cyan_dark">#0288D1</color>
+    <color name="technova_cyan_teal">#007A87</color>
+    
+    <!-- Backgrounds & Surfaces -->
+    <color name="page_background">#F8FAFC</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="surface_soft">#F2F3FF</color>
+    <color name="surface_soft_blue">#EBF3FE</color>
+    <color name="surface_card_stroke">#E2E8F0</color>
+    
+    <!-- Button & Pill Colors -->
+    <color name="btn_soft_blue_bg">#DCE7FD</color>
+    <color name="btn_soft_blue_text">#1E3A8A</color>
+    <color name="badge_soft_blue_bg">#E2ECFE</color>
+    <color name="badge_soft_blue_text">#3B5998</color>
+    
+    <!-- Badges -->
+    <color name="badge_beginner_bg">#D6F7FD</color>
+    <color name="badge_beginner_text">#007B99</color>
+    <color name="badge_intermediate_bg">#DDE3FE</color>
+    <color name="badge_intermediate_text">#4B5EAA</color>
+    <color name="badge_overlay_bg">#CC0B1F3A</color>
+    <color name="badge_hero_chip">#26FFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name="text_navy_primary">#0B1F3A</color>
+    <color name="text_slate_secondary">#64748B</color>
+    <color name="text_slate_muted">#94A3B8</color>
+    <color name="text_blue_accent">#2563EB</color>
+    <color name="text_verified_teal">#0D9488</color>
+    
+    <!-- Utilities & Status -->
+    <color name="check_circle_blue">#3B82F6</color>
+    <color name="whatsapp_green">#25D366</color>
+    <color name="nav_active">#0B1F3A</color>
+    <color name="nav_inactive">#94A3B8</color>
+
+    <!-- Base -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

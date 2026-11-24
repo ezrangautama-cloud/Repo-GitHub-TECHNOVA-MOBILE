@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Sun rays -->
+    <path
+        android:fillColor="@color/technova_navy"
+        android:pathData="M11,2h2v3h-2zM4.93,4.93l2.12,2.12 -1.41,1.41 -2.12,-2.12zM19.07,4.93l1.41,1.41 -2.12,2.12 -1.41,-1.41z" />
+    <!-- Solar panel base & grid -->
+    <path
+        android:fillColor="@color/technova_navy"
+        android:pathData="M2,18l2,-8h16l2,8H2zm4.5,-2h3.5v-2H6.5v2zm5.5,0h3.5v-2H12v2zm5.5,0h3.1l0.5,-2H17.5v2zm-12,-4h3.7v-2H5.5l-0.5,2zm5.7,0h3.5v-2h-3.5v2zm5.5,0h3.7l0.5,-2h-4.2v2zM11,19h2v3h-2z" />
+</vector>
