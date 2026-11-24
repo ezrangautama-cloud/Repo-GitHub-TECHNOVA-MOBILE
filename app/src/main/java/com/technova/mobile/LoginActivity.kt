@@ -9,11 +9,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.technova.mobile.data.model.AuthResult
+import com.technova.mobile.data.repository.AuthRepository
 import com.technova.mobile.databinding.ActivityLoginBinding
+import com.technova.mobile.utils.ValidationUtils
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
+    private lateinit var authRepository: AuthRepository
     private var isPasswordVisible = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,6 +31,14 @@ class LoginActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+
+        authRepository = AuthRepository(this)
+
+        // Check if user is already eligible for auto-login
+        if (authRepository.shouldAutoLogin()) {
+            navigateToMain()
+            return
         }
 
         setupListeners()
@@ -47,17 +59,34 @@ class LoginActivity : AppCompatActivity() {
                     InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                 binding.ivTogglePassword.clearColorFilter()
             }
-            // Move cursor to end of text
-            binding.etLoginPassword.setSelection(binding.etLoginPassword.text.length)
+            binding.etLoginPassword.setSelection(binding.etLoginPassword.text?.length ?: 0)
         }
 
         // Forgot password
         binding.tvForgotPassword.setOnClickListener {
             val email = binding.etLoginEmail.text.toString().trim()
-            if (email.isNotEmpty()) {
-                Toast.makeText(this, "Password reset link sent to $email", Toast.LENGTH_LONG).show()
-            } else {
-                Toast.makeText(this, "Please enter your email to reset password", Toast.LENGTH_SHORT).show()
+            val validation = ValidationUtils.validateEmail(email)
+            if (!validation.isValid) {
+                binding.etLoginEmail.error = validation.errorMessage ?: "Masukkan email yang valid"
+                binding.etLoginEmail.requestFocus()
+                return@setOnClickListener
+            }
+
+            binding.tvForgotPassword.isEnabled = false
+            authRepository.sendPasswordReset(email) { result ->
+                binding.tvForgotPassword.isEnabled = true
+                when (result) {
+                    is AuthResult.Success -> {
+                        Toast.makeText(
+                            this,
+                            "Link reset password telah dikirim ke $email",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                    is AuthResult.Error -> {
+                        Toast.makeText(this, result.message, Toast.LENGTH_LONG).show()
+                    }
+                }
             }
         }
 
@@ -65,33 +94,39 @@ class LoginActivity : AppCompatActivity() {
         binding.btnLoginSubmit.setOnClickListener {
             val email = binding.etLoginEmail.text.toString().trim()
             val password = binding.etLoginPassword.text.toString().trim()
+            val keepSignedIn = binding.cbKeepSignedIn.isChecked
 
-            if (email.isEmpty()) {
-                binding.etLoginEmail.error = "Email address is required"
-                binding.etLoginEmail.requestFocus()
+            val validation = ValidationUtils.validateLoginForm(email, password)
+            if (!validation.isValid) {
+                val emailVal = ValidationUtils.validateEmail(email)
+                if (!emailVal.isValid) {
+                    binding.etLoginEmail.error = emailVal.errorMessage
+                    binding.etLoginEmail.requestFocus()
+                } else {
+                    binding.etLoginPassword.error = validation.errorMessage
+                    binding.etLoginPassword.requestFocus()
+                }
                 return@setOnClickListener
             }
 
-            if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                binding.etLoginEmail.error = "Please enter a valid email address"
-                binding.etLoginEmail.requestFocus()
-                return@setOnClickListener
-            }
+            setLoading(true)
 
-            if (password.isEmpty()) {
-                binding.etLoginPassword.error = "Password is required"
-                binding.etLoginPassword.requestFocus()
-                return@setOnClickListener
+            authRepository.login(email, password, keepSignedIn) { result ->
+                setLoading(false)
+                when (result) {
+                    is AuthResult.Success -> {
+                        Toast.makeText(
+                            this,
+                            "Login berhasil! Selamat datang kembali.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        navigateToMain()
+                    }
+                    is AuthResult.Error -> {
+                        Toast.makeText(this, result.message, Toast.LENGTH_LONG).show()
+                    }
+                }
             }
-
-            Toast.makeText(this, "Login successful! Welcome back.", Toast.LENGTH_SHORT).show()
-
-            // Navigate to MainActivity
-            val intent = Intent(this, MainActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            }
-            startActivity(intent)
-            finish()
         }
 
         // Switch to Sign Up
@@ -100,5 +135,21 @@ class LoginActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+    }
+
+    private fun setLoading(isLoading: Boolean) {
+        binding.btnLoginSubmit.isEnabled = !isLoading
+        binding.btnLoginSubmit.text = if (isLoading) "Memproses..." else "Login"
+        binding.etLoginEmail.isEnabled = !isLoading
+        binding.etLoginPassword.isEnabled = !isLoading
+        binding.cbKeepSignedIn.isEnabled = !isLoading
+    }
+
+    private fun navigateToMain() {
+        val intent = Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        }
+        startActivity(intent)
+        finish()
     }
 }

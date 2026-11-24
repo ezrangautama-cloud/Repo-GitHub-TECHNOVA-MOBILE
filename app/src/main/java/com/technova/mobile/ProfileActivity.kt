@@ -8,11 +8,14 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.technova.mobile.data.repository.AuthRepository
 import com.technova.mobile.databinding.ActivityProfileBinding
+import java.util.Locale
 
 class ProfileActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityProfileBinding
+    private lateinit var authRepository: AuthRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,7 +30,33 @@ class ProfileActivity : AppCompatActivity() {
             insets
         }
 
+        authRepository = AuthRepository(this)
+
+        displayUserData()
         setupListeners()
+    }
+
+    private fun displayUserData() {
+        val session = authRepository.getCurrentSession()
+        if (session != null) {
+            binding.tvUserEmail.text = session.email
+
+            // Format dynamic username from email prefix (e.g. reina.pratiwi -> Reina Pratiwi)
+            val emailPrefix = session.email.substringBefore("@")
+            val formattedName = emailPrefix
+                .split(".", "_", "-")
+                .filter { it.isNotBlank() }
+                .joinToString(" ") { part ->
+                    part.replaceFirstChar { char ->
+                        if (char.isLowerCase()) char.titlecase(Locale.ROOT) else char.toString()
+                    }
+                }
+
+            if (formattedName.isNotEmpty()) {
+                val roleSuffix = if (session.isAdmin) " (Admin)" else ""
+                binding.tvUserName.text = "$formattedName$roleSuffix"
+            }
+        }
     }
 
     private fun setupListeners() {
@@ -48,12 +77,14 @@ class ProfileActivity : AppCompatActivity() {
     }
 
     private fun performLogout() {
-        Toast.makeText(this, "Berhasil keluar akun.", Toast.LENGTH_SHORT).show()
+        authRepository.logout {
+            Toast.makeText(this, "Berhasil keluar akun.", Toast.LENGTH_SHORT).show()
 
-        val intent = Intent(this, LoginActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            val intent = Intent(this, LoginActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(intent)
+            finish()
         }
-        startActivity(intent)
-        finish()
     }
 }
