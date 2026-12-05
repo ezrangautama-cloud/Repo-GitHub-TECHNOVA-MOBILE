@@ -62,4 +62,22 @@ object ValidationUtils {
 
         return ValidationResult(true)
     }
+
+    /**
+     * validasi form pendaftaran (sign up) dengan opsi konfirmasi password.
+     */
+    fun validateSignUpForm(
+        email: String?,
+        password: String?,
+        confirmPassword: String? = null
+    ): ValidationResult {
+        val baseValidation = validateLoginForm(email, password)
+        if (!baseValidation.isValid) return baseValidation
+
+        if (confirmPassword != null && password?.trim() != confirmPassword.trim()) {
+            return ValidationResult(false, "Konfirmasi password tidak cocok.")
+        }
+
+        return ValidationResult(true)
+    }
 }

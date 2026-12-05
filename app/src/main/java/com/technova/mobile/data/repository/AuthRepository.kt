@@ -2,6 +2,7 @@ package com.technova.mobile.data.repository
 
 import android.content.Context
 import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
@@ -187,6 +188,19 @@ class AuthRepository(
     }
 
     /**
+     * untuk kebijakan sesi saat menjalankan aplikasi.
+     * Jika tidak memenuhi syarat auto-login tetapi masih ada sisa sesi Firebase/lokal,
+     * bersihkan sesi dan kembalikan false.
+     */
+    fun enforceStartupSessionPolicy(): Boolean {
+        if (shouldAutoLogin()) return true
+        if (firebaseAuth.currentUser != null || sessionManager.isLoggedIn()) {
+            logout()
+        }
+        return false
+    }
+
+    /**
      * mengambil sesi aktif saat ini.
      */
     fun getCurrentSession(): UserSession? {
@@ -216,6 +230,9 @@ class AuthRepository(
             }
             is FirebaseNetworkException -> {
                 "Gagal terhubung ke server Firebase. Periksa koneksi internet Anda."
+            }
+            is FirebaseTooManyRequestsException -> {
+                "Terlalu banyak percobaan gagal. Silakan tunggu beberapa saat sebelum mencoba lagi."
             }
             else -> {
                 exception?.localizedMessage ?: "Terjadi kesalahan pada proses autentikasi. Silakan coba lagi."
