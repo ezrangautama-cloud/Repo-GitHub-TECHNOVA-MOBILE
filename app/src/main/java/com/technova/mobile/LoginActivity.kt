@@ -35,8 +35,8 @@ class LoginActivity : AppCompatActivity() {
 
         authRepository = AuthRepository(this)
 
-        // Check if user is already eligible for auto-login
-        if (authRepository.shouldAutoLogin()) {
+        // Enforce startup session policy (auto-login if eligible, otherwise clear stale session)
+        if (authRepository.enforceStartupSessionPolicy()) {
             navigateToMain()
             return
         }
