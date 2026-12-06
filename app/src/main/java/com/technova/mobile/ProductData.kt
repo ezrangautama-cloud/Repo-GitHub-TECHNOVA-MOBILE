@@ -55,25 +55,37 @@ object ProductData {
         ),
         Product(
             id = "prod_4",
-            title = "Sistem Tenaga Surya & Baterai Mandiri",
-            categoryBadge = "Blueprint",
-            description = "Perancangan PLTS off-grid, sizing inverter & baterai.",
-            price = "Rp99.000",
-            imageRes = R.drawable.thumb_solar_battery,
-            detailedCategory = "Renewable Energy",
-            syllabusTag = "ENERGY LAB SYLLABUS #03",
-            edition = "Edisi Praktikum 2026"
+            title = "Jobsheet ESP32 IoT & Cloud Logger",
+            categoryBadge = "Jobsheet",
+            description = "Lembar praktikum akuisisi data sensor ESP32 dan logging cloud real-time.",
+            price = "Rp65.000",
+            imageRes = R.drawable.img_product_jobsheet,
+            detailedCategory = "IoT & Telemetry",
+            syllabusTag = "IOT LAB SYLLABUS #04",
+            edition = "Edisi Praktikum 2026",
+            feature1Title = "Jobsheet Praktikum Terstruktur",
+            feature1Desc = "10 modul praktikum sensor suhu, arus, dan konektivitas WiFi",
+            feature2Title = "Template Firmware & API Telemetry",
+            feature2Desc = "Contoh integrasi HTTP REST, MQTT, dan Firebase Realtime",
+            feature3Title = "Studi Kasus Monitoring Industri",
+            feature3Desc = "Latihan perancangan sistem monitoring daya & lingkungan"
         ),
         Product(
             id = "prod_5",
-            title = "Sistem Tenaga Surya & Baterai Mandiri",
-            categoryBadge = "Blueprint",
-            description = "Perancangan PLTS off-grid, sizing inverter & baterai.",
-            price = "Rp99.000",
-            imageRes = R.drawable.thumb_solar_battery,
-            detailedCategory = "Renewable Energy",
-            syllabusTag = "ENERGY LAB SYLLABUS #03",
-            edition = "Edisi Praktikum 2026"
+            title = "Audit Energi & Instrumentasi Listrik",
+            categoryBadge = "Course",
+            description = "Panduan pengukuran daya AC/DC, kalibrasi sensor, dan audit energi rumah.",
+            price = "Rp119.000",
+            imageRes = R.drawable.img_product_solar,
+            detailedCategory = "Instrumentation & Energy",
+            syllabusTag = "ENERGY LAB SYLLABUS #05",
+            edition = "Edisi Praktikum 2026",
+            feature1Title = "Materi Audit & Efisiensi Energi",
+            feature1Desc = "Metode pemetaan beban listrik dan penghematan konsumsi kWh",
+            feature2Title = "Panduan Kalibrasi Alat Ukur",
+            feature2Desc = "Praktik penggunaan multimeter, clamp meter, dan sensor PZEM",
+            feature3Title = "Template Laporan & Analisis Data",
+            feature3Desc = "Format evaluasi beban terpasang dan rekomendasi kapasitas PLN"
         )
     )
 }

@@ -83,7 +83,7 @@ class ProductDetailActivity : AppCompatActivity() {
             val productName = product?.title ?: "Produk Technova"
             val message = "Halo Technova, saya ingin membeli modul: $productName."
             try {
-                val url = "https://wa.me/?text=${Uri.encode(message)}"
+                val url = "https://wa.me/$ADMIN_WHATSAPP_NUMBER?text=${Uri.encode(message)}"
                 val waIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                 startActivity(waIntent)
             } catch (e: Exception) {
@@ -94,5 +94,6 @@ class ProductDetailActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_PRODUCT = "EXTRA_PRODUCT"
+        private const val ADMIN_WHATSAPP_NUMBER = "62895609730123"
     }
 }

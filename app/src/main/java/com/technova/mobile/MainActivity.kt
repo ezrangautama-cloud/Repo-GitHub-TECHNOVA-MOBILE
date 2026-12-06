@@ -24,6 +24,7 @@ import com.technova.mobile.data.repository.AuthRepository
 import com.technova.mobile.data.repository.CalculatorRepository
 import com.technova.mobile.databinding.ActivityMainBinding
 import com.technova.mobile.databinding.ItemApplianceRowBinding
+import com.technova.mobile.utils.ValidationUtils
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Locale
@@ -194,8 +195,9 @@ class MainActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if (email.isEmpty()) {
-                binding.etConsultEmail.error = "Email wajib diisi"
+            val emailValidation = ValidationUtils.validateEmail(email)
+            if (!emailValidation.isValid) {
+                binding.etConsultEmail.error = emailValidation.errorMessage
                 binding.etConsultEmail.requestFocus()
                 return@setOnClickListener
             }
@@ -607,11 +609,15 @@ class MainActivity : AppCompatActivity() {
 
     private fun openWhatsApp(message: String) {
         try {
-            val url = "https://wa.me/?text=${Uri.encode(message)}"
+            val url = "https://wa.me/$ADMIN_WHATSAPP_NUMBER?text=${Uri.encode(message)}"
             val waIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
             startActivity(waIntent)
         } catch (e: Exception) {
             Toast.makeText(this, "Membuka WhatsApp...", Toast.LENGTH_SHORT).show()
         }
+    }
+
+    companion object {
+        private const val ADMIN_WHATSAPP_NUMBER = "62895609730123"
     }
 }
