@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page_background"
+    tools:context=".SplashActivity">
+
+    <!-- Minimal Centered Brand Group -->
+    <LinearLayout
+        android:id="@+id/layoutSplashCenter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Logo with subtle cyan glow -->
+        <FrameLayout
+            android:layout_width="132dp"
+            android:layout_height="120dp">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_logo_cyan_glow" />
+
+            <ImageView
+                android:id="@+id/ivSplashLogo"
+                android:layout_width="96dp"
+                android:layout_height="78dp"
+                android:layout_gravity="center"
+                android:adjustViewBounds="true"
+                android:contentDescription="Technova Logo"
+                android:scaleType="fitCenter"
+                android:src="@drawable/logo_technova" />
+        </FrameLayout>
+
+        <!-- Brand Wordmark -->
+        <TextView
+            android:id="@+id/tvSplashBrand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:letterSpacing="0.14"
+            android:shadowColor="#9900E5FF"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="14"
+            android:text="TECHNOVA"
+            android:textColor="@color/technova_cyan_accent"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- Loading Indicator -->
+        <ProgressBar
+            android:id="@+id/pbSplashLoading"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginTop="28dp"
+            android:indeterminateTint="@color/technova_navy" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

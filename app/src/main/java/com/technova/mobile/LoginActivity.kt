@@ -120,7 +120,7 @@ class LoginActivity : AppCompatActivity() {
                             "Login berhasil! Selamat datang kembali.",
                             Toast.LENGTH_SHORT
                         ).show()
-                        navigateToMain()
+                        navigateToMainViaSplash(result.data.email)
                     }
                     is AuthResult.Error -> {
                         Toast.makeText(this, result.message, Toast.LENGTH_LONG).show()
@@ -143,6 +143,11 @@ class LoginActivity : AppCompatActivity() {
         binding.etLoginEmail.isEnabled = !isLoading
         binding.etLoginPassword.isEnabled = !isLoading
         binding.cbKeepSignedIn.isEnabled = !isLoading
+    }
+
+    private fun navigateToMainViaSplash(userEmail: String?) {
+        startActivity(SplashActivity.createPostLoginIntent(this, userEmail))
+        finish()
     }
 
     private fun navigateToMain() {

@@ -53,11 +53,34 @@
                 android:paddingBottom="28dp">
 
                 <!-- Technova Logo -->
-                <ImageView
-                    android:layout_width="120dp"
-                    android:layout_height="32dp"
-                    android:contentDescription="Technova"
-                    android:src="@drawable/ic_technova_glow" />
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="30dp"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="Technova Logo"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/logo_technova" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:letterSpacing="0.08"
+                        android:shadowColor="#8000E5FF"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="8"
+                        android:text="TECHNOVA"
+                        android:textColor="@color/technova_cyan_accent"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
 
                 <!-- Circular Avatar -->
                 <ImageView
